@@ -1,0 +1,152 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Makes the grid responsive */ /*1fr=225px*/
+    gap: 30px;
+    max-width: 1200px;
+    margin: 20px;
+    padding: 10px;
+}
+
+.project-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.project-item:hover {
+    transform: scale(1.05);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.project-item:hover .project-image img {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    border-radius: 10px;
+}
+
+.overlay .text blockquote {
+    font-style: italic;
+    font-size: 18px;
+    color: #fff;
+    margin: 20px 0;
+    padding-left: 15px;
+    border-left: 4px solid #f0f0f0;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.project-item:hover .overlay {
+    opacity: 1;
+}
+
+.text {
+    color: white;
+    text-align: center;
+    max-width: 80%;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.overlay .text h3 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.overlay .text p {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* Footer styles */
+.footer {
+    background: #343a40;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    box-sizing: border-box; 
+    margin-top: auto;
+}
+
+body, .footer {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Media Queries for responsiveness */
+
+/* Mobile devices (up to 600px) */
+@media (max-width: 600px) {
+    .projects-container {
+        padding: 10px;
+        grid-template-columns: 1fr;
+    }
+
+    .overlay .text h3 {
+        font-size: 24px;
+    }
+
+    .overlay .text p {
+        font-size: 14px;
+    }
+
+    .footer {
+        padding: 20px 0;
+    }
+}
+
+/* Tablets (600px to 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .projects-container {
+        padding: 10px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .overlay .text h3 {
+        font-size: 26px;
+    }
+
+    .overlay .text p {
+        font-size: 15px;
+    }
+
+    .footer {
+        padding: 20px 0;
+    }
+}
